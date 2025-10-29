@@ -1,0 +1,31 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deployer-role
+  # Предоставляет полные права на управление workload ресурсами
+rules:
+  - apiGroups: [""]
+    resources:
+      [
+        "pods",
+        "deployments",
+        "services",
+        "replicasets",
+        "statefulsets",
+        "configmaps",
+      ]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # pods, deployments,replicasets,statefulsets  - для развертывания и отладки приложения
+  # services - для сетевого доступа к приложениям,  для создания и настройки сетевых сервисов
+  # configmaps - для конфигурации приложений
+
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["get", "list", "watch"]
+  # events - для отладки, просмотр событий для диагностики и отладки
+
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # управление Jobs и CronJobs
+  # позволяет создавать и управлять периодическими и разовыми задачами

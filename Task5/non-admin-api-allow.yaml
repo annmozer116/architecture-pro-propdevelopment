@@ -1,0 +1,118 @@
+# NetworkPolicy для ограничения трафика между сервисами
+---
+# NetworkPolicy для backend сервисов
+# Разрешает входящий трафик только от frontend сервисов
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-ingress-policy
+spec:
+  podSelector:
+    matchLabels:
+      role: backend
+      app: backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              role: frontend
+              app: frontend
+      ports:
+        - protocol: TCP
+          port: 80
+
+---
+# NetworkPolicy для admin-backend сервисов
+# Разрешает входящий трафик только от admin-frontend сервисов
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: admin-backend-ingress-policy
+spec:
+  podSelector:
+    matchLabels:
+      role: admin-backend
+      app: admin-backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              role: admin-frontend
+              app: admin-frontend
+      ports:
+        - protocol: TCP
+          port: 80
+
+---
+# NetworkPolicy для frontend сервисов
+# Разрешает исходящий трафик только к backend сервисам
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-egress-policy
+spec:
+  podSelector:
+    matchLabels:
+      role: frontend
+      app: frontend
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              role: backend
+              app: backend
+      ports:
+        - protocol: TCP
+          port: 80
+    # Разрешаем DNS запросы
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+
+---
+# NetworkPolicy для admin-frontend сервисов
+# Разрешает исходящий трафик только к admin-backend сервисам
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: admin-frontend-egress-policy
+spec:
+  podSelector:
+    matchLabels:
+      role: admin-frontend
+      app: admin-frontend
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              role: admin-backend
+              app: admin-backend
+      ports:
+        - protocol: TCP
+          port: 80
+    # Разрешаем DNS запросы
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+
+---
+# Общая NetworkPolicy для блокировки всего остального трафика
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {} # Применяется ко всем подам
+  policyTypes:
+    - Ingress
+    - Egress
