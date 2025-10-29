@@ -1,0 +1,36 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: engineering-role
+  # Роль для управления конфигурацией приложений и сетевой связностью
+rules:
+  - apiGroups: [""]
+    resources:
+      [
+        "pods",
+        "deployments",
+        "services",
+        "replicasets",
+        "statefulsets",
+        "events",
+      ]
+    verbs: ["get", "list", "watch"]
+  # pods, deployments,replicasets,statefulsets  - для мониторинга работы приложений
+  # services - для просмотра сетевого доступа к приложениям
+  # events - для отладки, просмотр событий для диагностики и отладки
+
+  - apiGroups: [""]
+    resources: ["configmaps", "services"]
+    verbs: ["get", "list", "watch", "update", "create", "delete", "patch"]
+  # configmaps - для управления конфигами
+  # services - для управления сетевыми сервисами
+
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  # ingresses - настройка внешней маршрутизации трафика, для настройки доступа извне
+
+  - apiGroups: [""]
+    resources: ["endpoints"]
+    verbs: ["get", "list", "watch"]
+  # просмотр Endpoints для понимания состояния сервисов

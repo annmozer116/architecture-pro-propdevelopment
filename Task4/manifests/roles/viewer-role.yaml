@@ -1,0 +1,30 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: viewer-role
+  # Роль для разработчиков с правами только на чтение
+rules:
+  - apiGroups: [""]
+    resources:
+      [
+        "pods",
+        "deployments",
+        "services",
+        "replicasets",
+        "statefulsets",
+        "configmaps",
+      ]
+    verbs: ["get", "list", "watch"]
+  # pods, deployments,replicasets,statefulsets  - для мониторинга работы приложений
+  # services - для просмотра сетевого доступа к приложениям
+  # configmaps - для просмотра конфигурации приложений
+
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["get", "list", "watch"]
+  # events - для отладки, просмотр событий для диагностики и отладки
+
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch"]
+  # просмотр Jobs и CronJobs для отслеживания выполнения задач

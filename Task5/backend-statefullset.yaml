@@ -1,0 +1,91 @@
+# Backend StatefulSet
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: backend
+  labels:
+    app: backend
+    role: backend
+spec:
+  serviceName: backend-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+      role: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+        role: backend
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+---
+# Admin Backend StatefulSet
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: admin-backend
+  labels:
+    app: admin-backend
+    role: admin-backend
+spec:
+  serviceName: admin-backend-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-backend
+      role: admin-backend
+  template:
+    metadata:
+      labels:
+        app: admin-backend
+        role: admin-backend
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+
+---
+# Headless Service для backend
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-headless
+  labels:
+    app: backend
+    role: backend
+spec:
+  clusterIP: None # делает сервис headless
+  selector:
+    app: backend
+    role: backend
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+
+---
+# Headless Service для admin-backend
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-backend-headless
+  labels:
+    app: admin-backend
+    role: admin-backend
+spec:
+  clusterIP: None # делает сервис headless
+  selector:
+    app: admin-backend
+    role: admin-backend
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP

@@ -1,0 +1,91 @@
+# Команда account-app
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: engineering-role-binding-account-app-prod
+  namespace: account-app-prod
+subjects:
+  - kind: Group
+    name: account-devops
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: engineering-role
+  apiGroup: rbac.authorization.k8s.io
+# Команда analytics-app
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: engineering-role-binding-analytics-prod
+  namespace: analytics-prod
+  # Привязка для просмотра ресурсов в production среде
+subjects:
+  - kind: Group
+    name: analytics-devops
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: engineering-role
+  apiGroup: rbac.authorization.k8s.io
+# Команда authorization-services
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: engineering-role-binding-authorization-prod
+  namespace: authorization-prod
+  # Привязка для просмотра ресурсов в production среде
+subjects:
+  - kind: Group
+    name: authorization-devops
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: engineering-role
+  apiGroup: rbac.authorization.k8s.io
+# Команда sales
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: engineering-role-binding-sales-client-app-prod
+  namespace: sales-client-app-prod
+subjects:
+  - kind: Group
+    name: sales-devops
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: engineering-role
+  apiGroup: rbac.authorization.k8s.io
+# Команда smart-home
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: engineering-role-binding-smart-home-app-prod
+  namespace: smart-home-app-prod
+subjects:
+  - kind: Group
+    name: smart-home-devops
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: engineering-role
+  apiGroup: rbac.authorization.k8s.io
+# Команда tenant
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: engineering-role-binding-tenant-app-prod
+  namespace: tenant-app-prod
+subjects:
+  - kind: Group
+    name: tenant-devops
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: engineering-role
+  apiGroup: rbac.authorization.k8s.io
